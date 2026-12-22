@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "{1,...,n}",
+      "id": "domain",
+      "lean_fragment": "Finset.Icc 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subset S of {1,...,n}",
+      "id": "sets",
+      "lean_fragment": "(Finset.Icc 1 n).powerset.filter avoidsDividingGaps",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x, y are in S",
+      "id": "pairs",
+      "lean_fragment": "∀ x ∈ S, ∀ y ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y - x >= 2",
+      "id": "threshold",
+      "lean_fragment": "2 ≤ y - x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y - x does not divide y",
+      "id": "divisor",
+      "lean_fragment": "¬ (y - x ∣ y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maximum size",
+      "id": "max",
+      "lean_fragment": ".sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "{1,...,n}",
+      "id": "input",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ceiling(n/2)",
+      "id": "half",
+      "lean_fragment": "(n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ceiling(A000523(n)/2)",
+      "id": "log",
+      "lean_fragment": "(Nat.log 2 n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = ceiling(n/2) + ceiling(A000523(n)/2)",
+      "id": "value",
+      "lean_fragment": "gapMaximumTwo n = (n + 1) / 2 + (Nat.log 2 n + 1) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-515c2718ebca97b042a28226edfa76d14f224ab3",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether sacrificing some odd numbers can ever make room for a larger set. An exact answer would settle the first question of Erdős at threshold two.",
+      "credit": "Paul Erdős asked the extremal question and gave the construction. A July report on Erdős Problem a Day suggests this equality. Manuel Lopez explicitly stated the threshold two case in November. Seiichi Manyama recorded it in the December OEIS entry. No priority claim is intended.",
+      "motivation": "Erdős kept every odd number and added the odd powers of two. A bound on the order of the excess still leaves room for a larger set.",
+      "statement": "For a positive integer $n$, let $a(n)$ be the largest size of a subset $S$ of $\\{1,\\ldots,n\\}$ such that for every $x,y\\in S$ with $y-x\\ge2$, the difference $y-x$ does not divide $y$. Is it true for every $n\\ge1$ that\n$$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil\\,?$$",
+      "title": "Is the construction of Erdős optimal for every initial interval at threshold two?"
+    },
+    "zh": {
+      "contribution": "若舍弃一些奇数，能否换来更多偶数？这一猜想给出阈值为二时埃尔德什第一问的精确答案。",
+      "credit": "保罗·埃尔德什提出极值问题并给出构造。Erdős Problem a Day 的七月报告已提到这一猜想。Manuel Lopez 在十一月明确写出阈值为二的情形。Seiichi Manyama 在十二月的数列条目中记录了它。这里不认定谁最早提出。",
+      "motivation": "埃尔德什保留所有奇数，再加上二的奇次幂。即使知道超出奇数个数的部分是对数阶，也还不能判断这个构造是否最优。",
+      "statement": "给定正整数 $n$，在 $\\{1,\\ldots,n\\}$ 的所有子集 $S$ 中，要求任意 $x,y\\in S$ 只要满足 $y-x\\ge2$，就有 $y-x\\nmid y$。记符合条件的子集的最大元素个数为 $a(n)$。下式是否对所有正整数 $n$ 成立？\n$$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil$$",
+      "title": "阈值为二时，埃尔德什的构造在每个初始区间上都最优吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-222449-8469-ErdosDividingDifferencesThresholdTwoExactMaximum",
+  "review_scope": {
+    "boundary_cases": "The input starts at one and has no upper bound. No assumption is made about which members are kept.",
+    "correspondence": {
+      "conclusion": "The maximum equals the sum of the two rounded terms at every positive input.",
+      "correspondence": "The interval and its powerset range over all choices. Natural subtraction gives zero when the second entry is smaller and the threshold cannot then hold. The empty set is admissible. The finite supremum is the largest surviving size. Nat.log returns the floor of the base two logarithm. Natural division of each incremented integer by two implements the two ceilings. The input starts at one and has no upper bound. No assumption is made about which members are kept.",
+      "definitions": "Consecutive elements are allowed. There is no requirement to keep all odd numbers. The logarithm has base $2$. Take its floor before dividing by $2$ and rounding up.",
+      "hypotheses": "No additional hypotheses.",
+      "reviewer": "site-review-0_Do2xpqw5T5EkHQCSu563HurADL1KoizbVqj-9uIxI",
+      "scope": "The input starts at one and has no upper bound. No assumption is made about which members are kept.",
+      "source_statement": "For a positive integer $n$, let $a(n)$ be the largest size of a subset $S$ of $\\{1,\\ldots,n\\}$ such that for every $x,y\\in S$ with $y-x\\ge2$, the difference $y-x$ does not divide $y$. Is it true for every $n\\ge1$ that\n$$a(n)=\\left\\lceil\\frac n2\\right\\rceil+\\left\\lceil\\frac{\\lfloor\\log_2 n\\rfloor}{2}\\right\\rceil\\,?$$"
+    },
+    "dependencies": "Only the definitions of a finite interval, powerset, filter, supremum of cardinalities and integer logarithm are used.",
+    "domains": "Consecutive elements are allowed. There is no requirement to keep all odd numbers. The logarithm has base $2$. Take its floor before dividing by $2$ and rounding up.",
+    "nonvacuity": "The singleton containing one is admissible and has size one, giving the stated value at the first input.",
+    "preparer": "site-publication-515c2718ebca97b042a28226edfa76d14f224ab3",
+    "reviewer": "site-review-0_Do2xpqw5T5EkHQCSu563HurADL1KoizbVqj-9uIxI",
+    "source_sha256": "dba749a3fead7e5dd956ca273f1d98e34613d5cb08804dbbbdd6614e6caa9d44",
+    "target_digest": "7cdd1c78f42cc0dd9a37be08c9785f677cabf9f813741178b11401b350d659f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuel Lopez"
+    ],
+    "locator": "OEIS A403639, revision seventeen, lines 5 and 10, conjectured equality for all positive inputs",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős asked the extremal question and gave the construction. A July report on Erdős Problem a Day suggests this equality. Manuel Lopez explicitly stated the threshold two case in November. Seiichi Manyama recorded it in the December OEIS entry. No priority claim is intended.",
+    "revision": "515c2718ebca97b042a28226edfa76d14f224ab3",
+    "sha256": "dba749a3fead7e5dd956ca273f1d98e34613d5cb08804dbbbdd6614e6caa9d44"
+  },
+  "source_digest": "dba749a3fead7e5dd956ca273f1d98e34613d5cb08804dbbbdd6614e6caa9d44",
+  "sources": {
+    "README.md": {
+      "sha256": "dba749a3fead7e5dd956ca273f1d98e34613d5cb08804dbbbdd6614e6caa9d44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Data.Nat.Log\n\ndef avoidsDividingGaps (S : Finset ℕ) : Prop :=\n  ∀ x ∈ S, ∀ y ∈ S, 2 ≤ y - x → ¬ (y - x ∣ y)\n\nopen scoped Classical in\nnoncomputable def gapMaximumTwo (n : ℕ) : ℕ :=\n  ((Finset.Icc 1 n).powerset.filter avoidsDividingGaps).sup Finset.card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → gapMaximumTwo n = (n + 1) / 2 + (Nat.log 2 n + 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "7cdd1c78f42cc0dd9a37be08c9785f677cabf9f813741178b11401b350d659f3"
+  },
+  "target_id": "proposition"
+}
